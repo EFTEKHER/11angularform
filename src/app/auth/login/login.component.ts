@@ -17,6 +17,14 @@ export class LoginComponent {
   private DestroyRef = inject(DestroyRef);
   constructor() {
     afterNextRender(() => {
+      const savedForm= window.localStorage.getItem('email');
+      if(savedForm){
+        const savedEmail = JSON.parse(savedForm);
+        setTimeout(() => {
+          this.form().controls['email'].setValue(savedEmail);
+          console.log(savedEmail);
+        }, 1);
+      }
       const subscription = this.form().valueChanges?.pipe(
         debounceTime(500)
       ).subscribe({
