@@ -1,0 +1,51 @@
+<form #form="ngForm" (ngSubmit)="onSubmit(form)">
+  <h2>Login</h2>
+
+  <div class="control-row">
+
+    <!-- Email -->
+    <div class="control no-margin">
+      <label for="email">Email</label>
+      <input
+        id="email"
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        required
+        email
+        #emailRef="ngModel"
+      />
+
+      @if (emailRef.touched && emailRef.errors?.['required']) {
+        <div class="error">Email is required</div>
+      }
+
+      @if (emailRef.touched && emailRef.errors?.['email']) {
+        <div class="error">Invalid email format</div>
+      }
+    </div>
+
+    <!-- Password -->
+    <div class="control no-margin">
+      <label for="password">Password</label>
+      <input
+        id="password"
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        required
+        minlength="6"
+        #passwordRef="ngModel"
+      />
+
+      @if (passwordRef.touched && passwordRef.errors?.['required']) {
+        <div class="error">Password is required</div>
+      }
+    </div>
+
+    <button class="button" [disabled]="form.invalid">
+      Login
+    </button>
+
+  </div>
+</form>
